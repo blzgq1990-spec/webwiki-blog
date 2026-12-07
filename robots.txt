@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blzgq1990-spec.github.io/webwiki-blog/sitemap.xml
