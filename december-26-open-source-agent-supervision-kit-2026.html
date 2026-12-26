@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="26_EmVEEGjZm6PBNclLq0AY0czTel3r1pdPNTHvNldI">
+<title>December 26's Open-Source Agent Supervision Kit: alma, dsh-Go, omega and future-agi | The Open Toolbox</title>
+<meta name="description" content="The December 26 board is about supervision, not smarter models: alma turns terminal agents into chats you answer from your phone, dsh-Go runs DeepSeek Harness on Android itself, omega keeps agent teams alive across crashes, and future-agi adds self-hosted tracing and evals.">
+<meta name="keywords" content="open source, free tools, coding agents, self-hosted, developer tools, december, opensource, agent, supervision, alma, dshgo, omega, futureagi">
+<link rel="canonical" href="https://blzgq1990-spec.github.io/webwiki-blog/december-26-open-source-agent-supervision-kit-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="December 26's Open-Source Agent Supervision Kit: alma, dsh-Go, omega and future-agi | The Open Toolbox">
+<meta property="og:description" content="The December 26 board is about supervision, not smarter models: alma turns terminal agents into chats you answer from your phone, dsh-Go runs DeepSeek Harness on Android itself, omega keeps agent teams alive across crashes, and future-agi adds self-hosted tracing and evals.">
+<meta property="og:url" content="https://blzgq1990-spec.github.io/webwiki-blog/december-26-open-source-agent-supervision-kit-2026.html">
+<meta property="og:site_name" content="The Open Toolbox">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="December 26's Open-Source Agent Supervision Kit: alma, dsh-Go, omega and future-agi | The Open Toolbox">
+<meta name="twitter:description" content="The December 26 board is about supervision, not smarter models: alma turns terminal agents into chats you answer from your phone, dsh-Go runs DeepSeek Harness on Android itself, omega keeps agent teams alive across crashes, and future-agi adds self-hosted tracing and evals.">
+<meta name="author" content="San">
+<style>:root{--paper:#faf7ef;--ink:#26241f;--soft:#6f6a5c;--rule:#ddd5c2;--pine:#17573a;--pine-soft:#e7efe9;--card:#fffdf7}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;font:17px/1.75 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}a:hover{color:#0d3d27}
+.masthead{border-bottom:3px double var(--rule);padding:34px 0 22px;text-align:center}
+.masthead .kicker{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.masthead h1{font-size:44px;line-height:1.1;margin:10px 0 6px;font-weight:700}.masthead h1 a{color:var(--ink);text-decoration:none}
+.masthead .brand{font-size:32px;line-height:1.1;margin:10px 0 6px;font-weight:700}.masthead .brand a{color:var(--ink);text-decoration:none}
+.masthead .sub{font-style:italic;color:var(--soft);margin:0}
+.topics-bar{border-bottom:1px solid var(--rule);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;padding:9px 0;color:var(--soft)}
+.topics-bar a{margin:0 12px;text-decoration:none}
+.shell{max-width:1060px;margin:0 auto;padding:30px 22px 60px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:44px;align-items:start}
+.entry{margin:0 0 38px;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.entry .num{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.18em;color:var(--pine);text-transform:uppercase}
+.entry h2{font-size:28px;line-height:1.3;margin:8px 0}.entry h2 a{color:var(--ink);text-decoration:none}.entry h2 a:hover{color:var(--pine)}
+.dateline{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--soft);margin:0 0 10px}
+.excerpt{margin:8px 0 12px}.readmore{font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.topic-chip{display:inline-block;font:600 12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--pine-soft);color:var(--pine);border-radius:3px;padding:2px 9px;margin:0 6px 6px 0;text-decoration:none}
+.rail{position:sticky;top:24px;font-size:15px}
+.rail section{margin-bottom:30px}.rail h3{font:700 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);border-bottom:1px solid var(--rule);padding-bottom:6px;margin:0 0 10px}
+.rail p{margin:0 0 10px;color:var(--soft);font-size:14.5px;line-height:1.6}
+.rail ul{list-style:none;margin:0;padding:0}.rail li{margin-bottom:6px}
+article.guide h1{font-size:36px;line-height:1.25;margin:6px 0 10px}
+article.guide h2{font-size:24px;margin:34px 0 10px;padding-top:8px;border-top:1px solid var(--rule)}
+article.guide .lede{font-size:19px;line-height:1.6;font-style:italic;color:#3d3a32}
+.toc{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 18px;margin:22px 0}
+.toc strong{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--pine);margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px}.toc li{margin:3px 0}
+.crumbs{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--soft);margin-bottom:8px}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:3px double var(--rule);margin-top:44px;padding-top:18px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.pager .next{text-align:right}.pager span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.related{margin-top:36px}.related h2{font-size:22px;margin:0 0 12px}
+.colophon{border-top:3px double var(--rule);text-align:center;color:var(--soft);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:22px}
+.colophon a{margin:0 8px}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.rail{position:static}.masthead h1{font-size:32px}.masthead .brand{font-size:28px}article.guide h1{font-size:28px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"December 26's Open-Source Agent Supervision Kit: alma, dsh-Go, omega and future-agi","description":"The December 26 board is about supervision, not smarter models: alma turns terminal agents into chats you answer from your phone, dsh-Go runs DeepSeek Harness on Android itself, omega keeps agent teams alive across crashes, and future-agi adds self-hosted tracing and evals.","inLanguage":"en","keywords":"open source, free tools, coding agents, self-hosted, developer tools","author":{"@type":"Person","name":"San"},"datePublished":"2026-12-26","dateModified":"2026-12-26","mainEntityOfPage":{"@type":"WebPage","@id":"https://blzgq1990-spec.github.io/webwiki-blog/december-26-open-source-agent-supervision-kit-2026.html"},"publisher":{"@type":"Organization","name":"The Open Toolbox"}}</script>
+</head>
+<body>
+<header class="masthead"><p class="kicker">A journal of free software</p>
+<p class="brand"><a href="/webwiki-blog/">The Open Toolbox</a></p>
+<p class="sub">Free and open-source tools, tested honestly.</p></header>
+<div class="topics-bar"><a href="/webwiki-blog/">All guides</a><a href="https://44441234.xyz/">WebWiki</a><a href="https://4444123.xyz/">万站百科</a><a href="https://4444222.xyz/">4444222</a></div>
+<div class="shell"><div><article class="guide">
+<p class="crumbs"><a href="/webwiki-blog/">← All guides</a></p>
+<h1>December 26's Open-Source Agent Supervision Kit: alma, dsh-Go, omega and future-agi</h1>
+<p class="dateline">By San · 2026-12-26 · <span class="topic-chip">open source</span> <span class="topic-chip">free tools</span> <span class="topic-chip">coding agents</span> <span class="topic-chip">self-hosted</span> <span class="topic-chip">developer tools</span></p>
+<p class="lede">The December 26 board is about supervision, not smarter models: alma turns terminal agents into chats you answer from your phone, dsh-Go runs DeepSeek Harness on Android itself, omega keeps agent teams alive across crashes, and future-agi adds self-hosted tracing and evals.</p>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#alma-every-terminal-agent-becomes-a-chat-you-can-answer">alma: every terminal agent becomes a chat you can answer</a></li><li><a href="#dsh-go-the-agent-moves-onto-the-phone-itself">dsh-Go: the agent moves onto the phone itself</a></li><li><a href="#omega-agent-teams-that-survive-crashes">omega: agent teams that survive crashes</a></li><li><a href="#future-agi-evaluate-before-you-automate">future-agi: evaluate before you automate</a></li><li><a href="#how-to-assemble-the-kit">How to assemble the kit</a></li></ol></nav>
+<p>The December 26 open-source board is not really about smarter models. It is about supervision. The settled December 24 window puts dashboards for steering coding agents at the front, and the day's own trending digest adds a self-hosted evaluation platform on top. Read together, the message is plain: running one agent in one terminal was the demo; running several, answering them from your phone, keeping them alive across crashes and proving their output is good are the actual product now.</p>
+<p>That shift matters because the model bill did not disappear. The Chinese tool index I checked today lists 6,139 sites and tools, and its newest guide, updated December 22, prices the DeepSeek API at $0.15 input and $0.60 output per million tokens off-peak for deepseek-flash, with peak hours doubling the price and no public free API quota at all. Agents that run for hours multiply exactly that line item. The open-source kit below is how you keep the supervision layer free even when the tokens are not; start with <a href="https://4444123.xyz/guides/deepseek-api-pricing-guide/">the December 22 DeepSeek pricing teardown, including the peak-hour trap</a>, before you let anything run unattended.</p>
+<h2 id="alma-every-terminal-agent-becomes-a-chat-you-can-answer">alma: every terminal agent becomes a chat you can answer</h2>
+<p>yetone/alma gained 2,898 stars in the settled window. It is a desktop and mobile client that lists every Claude Code, Codex and pi session as a chat, flags the one waiting on your answer, and lets you reply from desk or phone over an encrypted relay. Its own agent covers the major providers, skills, MCP, a built-in browser and local memory, with installers for macOS, Windows, Linux and Android and an iPhone beta on TestFlight.</p>
+<p>The design choice worth copying is the flag, not the chat metaphor. Agent fleets fail socially before they fail technically: three sessions finish, one sits blocked on a yes-or-no question, and nobody notices for an hour. A client that surfaces exactly the session waiting on a human turns supervision from polling terminals into answering a queue. The encrypted relay is the other half of the bargain — your prompts and diffs cross a network to reach your phone, so the relay had better not be readable in the middle.</p>
+<h2 id="dsh-go-the-agent-moves-onto-the-phone-itself">dsh-Go: the agent moves onto the phone itself</h2>
+<p>ccch1mneyyy/dsh-Go gained 2,534 stars by going further. It is an unofficial Android client for DeepSeek Harness that installs an Ubuntu and Node.js environment inside the app, so the engine runs on the phone itself — no root, no Termux — and it can also switch to a DSH instance over SSH. Chat covers model switching, images, voice input and tool approvals, and it needs Android 8 or newer.</p>
+<p>Running the harness on-device changes the trust picture. Tool approvals happen where you are, not where your laptop happens to be, and there is no always-on home machine to maintain. The costs are equally concrete: a phone is a thermally limited, battery-powered server, and an unofficial client is only as trustworthy as its maintainer. Treat it as a capable remote control with local execution for light work, and keep heavy or credential-bearing jobs on hardware you control.</p>
+<h2 id="omega-agent-teams-that-survive-crashes">omega: agent teams that survive crashes</h2>
+<p>future-agi/omega gained 1,799 stars. It is an Apache 2.0 TypeScript framework for agent work lasting hours or days rather than one prompt and one reply: give an agent or a team a goal and it plans, acts on schedules and live events, survives crashes, collaborates, and refines itself against verified outcomes. Docker Compose and a Python client are included, so a team runs locally while you watch.</p>
+<p>Two phrases do the heavy lifting: survives crashes, and verified outcomes. Long-running agents die in boring ways — a laptop sleeps, a container restarts, an API times out — and a framework that resumes instead of restarting from zero is the difference between a tool and a toy. Self-refinement is only as good as the verification behind it, which is why the next entry exists. Without an external check, an agent refining itself is just an agent agreeing with itself at scale.</p>
+<h2 id="future-agi-evaluate-before-you-automate">future-agi: evaluate before you automate</h2>
+<p>The December 26 trending digest separately lists future-agi/future-agi up 1,180 stars on the day: an open-source, self-hostable Apache 2.0 platform for evaluating, observing and improving LLM and agent applications, with tracing, evals, simulations, datasets, a gateway and guardrails. That is the unglamorous layer most agent setups skip until the first expensive mistake.</p>
+<p>Self-hosting the evaluation stack matters for the same reason self-hosting the agents does: traces contain your prompts, your data and your failures. Keeping them on your own infrastructure, under a permissive license, means the record of what your agents did is yours. Pair it with a cheap, metered model tier and the economics get sane — the index's free-API roundup notes OpenRouter's free tier allows 50 requests a day and Groq's free layer caps rate rather than total volume, which is enough to test an eval harness before paying for throughput; see <a href="https://4444123.xyz/guides/best-free-ai-apis/">its comparison of the four shapes free API quota actually takes</a>.</p>
+<h2 id="how-to-assemble-the-kit">How to assemble the kit</h2>
+<p>In order: put alma in front of the agents you already run, so blocked sessions surface instead of stalling. Add dsh-Go if answering approvals away from your desk is the bottleneck, keeping sensitive work off the phone. Move one genuinely long job to omega and watch whether crash recovery earns its complexity. Then wire future-agi tracing and evals around whatever survives, because a fleet you cannot measure is just a faster way to spend the token budget the pricing guide warned about. Supervision, not intelligence, is what December 26 is selling — and this time it is open source.</p>
+<p class="dateline" style="margin-top:28px">Source: 万站百科 4444123.xyz homepage checked 2026-12-26 (6,139 sites and tools; latest entries 2026-12-12 Hostinger VPS $6.49/month, RackNerd $21.99/year, Vultr $2.50/month), DeepSeek API pricing guide updated 2026-12-22 (deepseek-flash off-peak $0.15 input / $0.60 output per million tokens, peak hours double, no public free API quota) and free large-model API guide updated 2026-12-12 (OpenRouter free tier 50 requests/day, Groq free layer rate-capped); Dec 26 GitHub trending via GhTrends.dev daily issue (settled Dec 24 window; yetone/alma +2,898, ccch1mneyyy/dsh-Go +2,534, future-agi/omega +1,799) and StartupCorners Dec 26 digest (future-agi/future-agi +1,180 today, Apache 2.0 self-hostable).</p>
+</article>
+<section class="related"><h2>Related guides</h2><p><a href="/webwiki-blog/december-25-open-source-remote-control-kit-2026.html">December 25's Open-Source Remote-Control Kit: skyfall, tailremote, Argus and freefall</a> <span class="dateline">— 2026-12-25</span></p><p><a href="/webwiki-blog/december-24-open-source-workbench-kit-2026.html">December 24's Open-Source Workbench Kit: Blood, WinRust, Orca and elio Next to a 43,692-Collection Drive</a> <span class="dateline">— 2026-12-24</span></p><p><a href="/webwiki-blog/december-23-open-source-plumbing-kit-2026.html">December 23's Open-Source Plumbing Kit: 3FS, reverse-api-engineer and open-code-review Under the Agent Demos</a> <span class="dateline">— 2026-12-23</span></p></section>
+<nav class="pager" aria-label="More guides">
+<div class="prev"><span>Older guide</span><a href="/webwiki-blog/december-25-open-source-remote-control-kit-2026.html">← December 25's Open-Source Remote-Control Kit: skyfall, tailremote, Argus and freefall</a></div>
+<div class="next"><span>Latest</span><a href="/webwiki-blog/">All guides →</a></div>
+</nav></div><aside class="rail">
+<section><h3>About this journal</h3>
+<p>The Open Toolbox is a journal about free and open-source software: what works, what it really costs, and how to tell a genuinely free tool from a free trial. A companion to WebWiki and its Chinese edition.</p>
+<p>A companion to <a href="https://44441234.xyz/">WebWiki</a>, <a href="https://4444123.xyz/">万站百科</a> and <a href="https://4444222.xyz/">4444222</a>.</p></section>
+<section><h3>Topics</h3>
+<a class="topic-chip" href="/webwiki-blog/">open source</a> <a class="topic-chip" href="/webwiki-blog/">free tools</a> <a class="topic-chip" href="/webwiki-blog/">coding agents</a> <a class="topic-chip" href="/webwiki-blog/">self-hosted</a> <a class="topic-chip" href="/webwiki-blog/">developer tools</a> <a class="topic-chip" href="/webwiki-blog/">remote desktop</a> <a class="topic-chip" href="/webwiki-blog/">computer use</a> <a class="topic-chip" href="/webwiki-blog/">terminal</a> <a class="topic-chip" href="/webwiki-blog/">cloud drive</a> <a class="topic-chip" href="/webwiki-blog/">AI agents</a> <a class="topic-chip" href="/webwiki-blog/">DeepSeek</a> <a class="topic-chip" href="/webwiki-blog/">voice AI</a> <a class="topic-chip" href="/webwiki-blog/">local AI</a> <a class="topic-chip" href="/webwiki-blog/">file manager</a> <a class="topic-chip" href="/webwiki-blog/">video editor</a> <a class="topic-chip" href="/webwiki-blog/">local inference</a> <a class="topic-chip" href="/webwiki-blog/">ollama</a> <a class="topic-chip" href="/webwiki-blog/">cheap vps</a> <a class="topic-chip" href="/webwiki-blog/">agent skills</a> <a class="topic-chip" href="/webwiki-blog/">local-first</a> <a class="topic-chip" href="/webwiki-blog/">github trending</a> <a class="topic-chip" href="/webwiki-blog/">Open Source</a> <a class="topic-chip" href="/webwiki-blog/">Free Tools</a> <a class="topic-chip" href="/webwiki-blog/">Downloads</a> <a class="topic-chip" href="/webwiki-blog/">AI Agents</a> <a class="topic-chip" href="/webwiki-blog/">AI Video</a> <a class="topic-chip" href="/webwiki-blog/">Developer Tools</a> <a class="topic-chip" href="/webwiki-blog/">Self-Hosting</a> <a class="topic-chip" href="/webwiki-blog/">Security</a> <a class="topic-chip" href="/webwiki-blog/">Local AI</a> <a class="topic-chip" href="/webwiki-blog/">AI Coding Agents</a> <a class="topic-chip" href="/webwiki-blog/">Europe</a></section>
+<section><h3>Elsewhere</h3>
+<ul><li><a href="https://44441234.xyz/">WebWiki — English tools</a></li>
+<li><a href="https://4444123.xyz/">万站百科 — 中文工具百科</a></li>
+<li><a href="/webwiki-blog/sitemap.xml">Sitemap</a></li>
+<li><a href="/webwiki-blog/feed.xml">RSS feed</a></li></ul></section>
+</aside></div>
+<footer class="colophon"><p>The Open Toolbox — Free and open-source tools, tested honestly. By San.</p>
+<p><a href="/webwiki-blog/">Home</a><a href="/webwiki-blog/sitemap.xml">Sitemap</a><a href="/webwiki-blog/feed.xml">RSS</a><a href="https://44441234.xyz/">WebWiki</a></p></footer>
+</body>
+</html>
