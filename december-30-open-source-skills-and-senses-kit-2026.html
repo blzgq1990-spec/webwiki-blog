@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="26_EmVEEGjZm6PBNclLq0AY0czTel3r1pdPNTHvNldI">
+<title>December 30's Open-Source Skills-and-Senses Kit: cursor/plugins, VoxCPM, impeccable and Firecrawl | The Open Toolbox</title>
+<meta name="description" content="December 30's trending board is about skills and senses around the model: Cursor's plugin specification, the VoxCPM voice engine, the impeccable design vocabulary and Firecrawl's web layer for agents.">
+<meta name="keywords" content="open source, free tools, ai agents, developer tools, self-hosting, december, opensource, skillsandsenses, cursorplugins, voxcpm, impeccable, firecrawl">
+<link rel="canonical" href="https://blzgq1990-spec.github.io/webwiki-blog/december-30-open-source-skills-and-senses-kit-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="December 30's Open-Source Skills-and-Senses Kit: cursor/plugins, VoxCPM, impeccable and Firecrawl | The Open Toolbox">
+<meta property="og:description" content="December 30's trending board is about skills and senses around the model: Cursor's plugin specification, the VoxCPM voice engine, the impeccable design vocabulary and Firecrawl's web layer for agents.">
+<meta property="og:url" content="https://blzgq1990-spec.github.io/webwiki-blog/december-30-open-source-skills-and-senses-kit-2026.html">
+<meta property="og:site_name" content="The Open Toolbox">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="December 30's Open-Source Skills-and-Senses Kit: cursor/plugins, VoxCPM, impeccable and Firecrawl | The Open Toolbox">
+<meta name="twitter:description" content="December 30's trending board is about skills and senses around the model: Cursor's plugin specification, the VoxCPM voice engine, the impeccable design vocabulary and Firecrawl's web layer for agents.">
+<meta name="author" content="San">
+<style>:root{--paper:#faf7ef;--ink:#26241f;--soft:#6f6a5c;--rule:#ddd5c2;--pine:#17573a;--pine-soft:#e7efe9;--card:#fffdf7}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;font:17px/1.75 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}a:hover{color:#0d3d27}
+.masthead{border-bottom:3px double var(--rule);padding:34px 0 22px;text-align:center}
+.masthead .kicker{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.masthead h1{font-size:44px;line-height:1.1;margin:10px 0 6px;font-weight:700}.masthead h1 a{color:var(--ink);text-decoration:none}
+.masthead .brand{font-size:32px;line-height:1.1;margin:10px 0 6px;font-weight:700}.masthead .brand a{color:var(--ink);text-decoration:none}
+.masthead .sub{font-style:italic;color:var(--soft);margin:0}
+.topics-bar{border-bottom:1px solid var(--rule);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;padding:9px 0;color:var(--soft)}
+.topics-bar a{margin:0 12px;text-decoration:none}
+.shell{max-width:1060px;margin:0 auto;padding:30px 22px 60px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:44px;align-items:start}
+.entry{margin:0 0 38px;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.entry .num{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.18em;color:var(--pine);text-transform:uppercase}
+.entry h2{font-size:28px;line-height:1.3;margin:8px 0}.entry h2 a{color:var(--ink);text-decoration:none}.entry h2 a:hover{color:var(--pine)}
+.dateline{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--soft);margin:0 0 10px}
+.excerpt{margin:8px 0 12px}.readmore{font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.topic-chip{display:inline-block;font:600 12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--pine-soft);color:var(--pine);border-radius:3px;padding:2px 9px;margin:0 6px 6px 0;text-decoration:none}
+.rail{position:sticky;top:24px;font-size:15px}
+.rail section{margin-bottom:30px}.rail h3{font:700 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pine);border-bottom:1px solid var(--rule);padding-bottom:6px;margin:0 0 10px}
+.rail p{margin:0 0 10px;color:var(--soft);font-size:14.5px;line-height:1.6}
+.rail ul{list-style:none;margin:0;padding:0}.rail li{margin-bottom:6px}
+article.guide h1{font-size:36px;line-height:1.25;margin:6px 0 10px}
+article.guide h2{font-size:24px;margin:34px 0 10px;padding-top:8px;border-top:1px solid var(--rule)}
+article.guide .lede{font-size:19px;line-height:1.6;font-style:italic;color:#3d3a32}
+.toc{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 18px;margin:22px 0}
+.toc strong{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--pine);margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px}.toc li{margin:3px 0}
+.crumbs{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--soft);margin-bottom:8px}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:3px double var(--rule);margin-top:44px;padding-top:18px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.pager .next{text-align:right}.pager span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.related{margin-top:36px}.related h2{font-size:22px;margin:0 0 12px}
+.colophon{border-top:3px double var(--rule);text-align:center;color:var(--soft);font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:22px}
+.colophon a{margin:0 8px}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.rail{position:static}.masthead h1{font-size:32px}.masthead .brand{font-size:28px}article.guide h1{font-size:28px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"December 30's Open-Source Skills-and-Senses Kit: cursor/plugins, VoxCPM, impeccable and Firecrawl","description":"December 30's trending board is about skills and senses around the model: Cursor's plugin specification, the VoxCPM voice engine, the impeccable design vocabulary and Firecrawl's web layer for agents.","inLanguage":"en","keywords":"open source, free tools, ai agents, developer tools, self-hosting","author":{"@type":"Person","name":"San"},"datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":{"@type":"WebPage","@id":"https://blzgq1990-spec.github.io/webwiki-blog/december-30-open-source-skills-and-senses-kit-2026.html"},"publisher":{"@type":"Organization","name":"The Open Toolbox"}}</script>
+</head>
+<body>
+<header class="masthead"><p class="kicker">A journal of free software</p>
+<p class="brand"><a href="/webwiki-blog/">The Open Toolbox</a></p>
+<p class="sub">Free and open-source tools, tested honestly.</p></header>
+<div class="topics-bar"><a href="/webwiki-blog/">All guides</a><a href="https://44441234.xyz/">WebWiki</a><a href="https://4444123.xyz/">万站百科</a><a href="https://4444222.xyz/">4444222</a></div>
+<div class="shell"><div><article class="guide">
+<p class="crumbs"><a href="/webwiki-blog/">← All guides</a></p>
+<h1>December 30's Open-Source Skills-and-Senses Kit: cursor/plugins, VoxCPM, impeccable and Firecrawl</h1>
+<p class="dateline">By San · 2026-12-30 · <span class="topic-chip">open source</span> <span class="topic-chip">free tools</span> <span class="topic-chip">ai agents</span> <span class="topic-chip">developer tools</span> <span class="topic-chip">self-hosting</span></p>
+<p class="lede">December 30's trending board is about skills and senses around the model: Cursor's plugin specification, the VoxCPM voice engine, the impeccable design vocabulary and Firecrawl's web layer for agents.</p>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#cursor-plugins-the-editor-learns-new-skills">cursor/plugins: the editor learns new skills</a></li><li><a href="#voxcpm-a-voice-you-can-run-yourself">VoxCPM: a voice you can run yourself</a></li><li><a href="#impeccable-teaching-agents-not-to-ship-ai-slop">impeccable: teaching agents not to ship AI slop</a></li><li><a href="#firecrawl-eyes-on-the-web-as-data">Firecrawl: eyes on the web, as data</a></li><li><a href="#the-library-behind-the-skills">The library behind the skills</a></li><li><a href="#the-shortlist-honestly">The shortlist, honestly</a></li></ol></nav>
+<p>December 30's GitHub trending board has a quiet theme that is easy to miss if you only scan for new models: skills and senses. The projects drawing attention today are not bigger brains. They are the things around the brain — a plugin specification that teaches a coding editor new tricks, a text-to-speech engine that gives an agent a voice, a design vocabulary that stops generated interfaces looking generic, and a web layer that lets agents read the internet as structured knowledge instead of raw HTML. That is where open source is compounding fastest right now, because each of these pieces is reusable across every model you might rent.</p>
+<h2 id="cursor-plugins-the-editor-learns-new-skills">cursor/plugins: the editor learns new skills</h2>
+<p><a href="https://github.com/cursor/plugins">cursor/plugins</a> is the official home of the Cursor plugin specification and its official plugins, written in TypeScript and sitting at about 31,496 stars when I checked the repository today. A published specification matters more than any single plugin: it turns one-off editor hacks into a format other people can build against, review and share. The practical test for you is simple. If a plugin only works inside one vendor's garden, it is a feature; if the specification is open enough that skills can be ported, audited and versioned like ordinary code, it becomes infrastructure. One caution from the repository metadata itself: the GitHub API returned no SPDX license for this repo, so read the actual license terms before copying code into your own product rather than assuming everything trending is free to reuse.</p>
+<h2 id="voxcpm-a-voice-you-can-run-yourself">VoxCPM: a voice you can run yourself</h2>
+<p><a href="https://github.com/OpenBMB/VoxCPM">OpenBMB/VoxCPM</a>, at roughly 46,306 stars under the Apache-2.0 license, describes VoxCPM2 as tokenizer-free text-to-speech for multilingual speech generation, creative voice design and true-to-life cloning. Voice is the sense agents have lacked longest, because hosted speech APIs charge by the character and quietly become the most expensive line in a small product. A capable open model changes the maths for narration, language practice and accessibility tools: you pay in compute you already own instead of per-minute rent. The ethical line is equally clear. Voice cloning should only ever use voices you own or have explicit permission to use, and anything published should be labelled as synthetic. The technology being free does not make impersonation acceptable.</p>
+<h2 id="impeccable-teaching-agents-not-to-ship-ai-slop">impeccable: teaching agents not to ship AI slop</h2>
+<p>The heavyweight on today's board is <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a> at about 133,458 stars, Apache-2.0 licensed and built in Rust. Its pitch is the design vocabulary for your coding agent: steer with polish and bolder, review with critique and audit, and catch AI slop before it ships. Anyone who has let an agent generate a landing page knows the failure mode — competent layout, forgettable everything. A shared vocabulary for critique is a genuinely useful idea, because "make it better" is not an instruction a model can act on, while named, checkable design criteria are. Treat it like a linter for taste: it will not replace a designer, but it raises the floor on every generated page.</p>
+<h2 id="firecrawl-eyes-on-the-web-as-data">Firecrawl: eyes on the web, as data</h2>
+<p><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a>, around 225,720 stars under AGPL-3.0, calls itself the knowledge infrastructure to make your agents smarter, connecting them to the web. This is the sense organ the other three assume: before an agent can use a skill, speak an answer or design a page, it usually needs current information from real websites, cleaned into something a model can reason over. The AGPL license is the detail to respect here — it is genuinely open, but network use carries obligations that permissive licenses do not, so check compatibility before embedding it in a commercial service. Used within its terms, a self-hosted web layer is exactly the kind of metered API cost open source reliably eliminates.</p>
+<h2 id="the-library-behind-the-skills">The library behind the skills</h2>
+<p>Skills are only as good as the material you feed them, which is why I keep a resource index next to my tool list. A Chinese cloud-drive directory I checked today, December 30, lists 43,692 collections in total, and its <a href="https://4444222.xyz/category/skill/">skills category</a> alone holds 4,040 collections, alongside 18,795 teaching collections and 5,020 exam-prep collections. Its homepage hot searches today were law-exam, final-exam, high-school, English and programming terms, which tells you what people actually save at year end. The newest shelf entries shown were dated December 7 — a bilingual Chinese-English reading collection, a two-file plugin pack and a fifteen-file website-bookmarks set — so treat the index as a deep archive rather than a daily feed, and always check the file count and directory listing before saving anything to your own drive.</p>
+<p>For the voice angle specifically, the same index carries 5,983 language-learning collections, and its <a href="https://4444222.xyz/search/?q=%E8%8B%B1%E8%AF%AD">English search page</a> is a sensible place to find listening material to pair with a local speech model like VoxCPM: generate pronunciation practice from text you already have, instead of paying a hosted voice API for every repetition. That combination — open model, your own materials, your own hardware — is the whole argument of today's board in miniature.</p>
+<h2 id="the-shortlist-honestly">The shortlist, honestly</h2>
+<p>If you install one thing from December 30's board, make it impeccable: generated interfaces are everywhere now, and a critique vocabulary improves every page your agents touch. Try VoxCPM if you produce narration or language material and can run it locally, with strict consent rules for any cloned voice. Read the cursor/plugins specification if you build editor tooling, but confirm its license terms first. And evaluate Firecrawl as self-hosted infrastructure, AGPL obligations included. Skills and senses, owned outright, are what make rented models worth paying for.</p>
+<p class="dateline" style="margin-top:28px">Source: 网盘资源导航 4444222.xyz homepage checked 2026-12-30 (43,692 collections total; 教辅 18,795, 考试考证 5,020, 语言学习 5,983, 阅读书库 1,497, 技能提升 4,040, 综合 4,789, 影视娱乐 3,568; hot searches 法考/期末/高中/英语/编程; newest shelf entries dated 2026-12-07: 语文阅读·英汉双语阅读专区, 宝藏插件 2 files, 网站书签 15 files; footer approx 40k collections / 790 TB / 18.57M files), /category/skill/ and /category/all/ returned 200; Dec 30 GitHub trending via Keenable search, repositories verified via authenticated GitHub API 2026-12-30 (cursor/plugins 31,496 stars TypeScript no SPDX license returned, OpenBMB/VoxCPM 46,306 Apache-2.0, pbakaus/impeccable 133,458 Apache-2.0, firecrawl/firecrawl 225,720 AGPL-3.0).</p>
+</article>
+<section class="related"><h2>Related guides</h2><p><a href="/webwiki-blog/december-29-open-source-interface-kit-2026.html">December 29's Open-Source Interface Kit: agent-wechat, Moltskin-Browser, MinerU and raea</a> <span class="dateline">— 2026-12-29</span></p><p><a href="/webwiki-blog/december-28-open-source-rebuild-kit-2026.html">December 28's Open-Source Rebuild Kit: everything, smooth, bloodshot and Agent-Reach</a> <span class="dateline">— 2026-12-28</span></p><p><a href="/webwiki-blog/december-27-open-source-radar-kit-2026.html">December 27's Open-Source Radar Kit: Horizon, agent-sprite-forge, ui-ux-pro-max-skill and openui</a> <span class="dateline">— 2026-12-27</span></p></section>
+<nav class="pager" aria-label="More guides">
+<div class="prev"><span>Older guide</span><a href="/webwiki-blog/december-29-open-source-interface-kit-2026.html">← December 29's Open-Source Interface Kit: agent-wechat, Moltskin-Browser, MinerU and raea</a></div>
+<div class="next"><span>Latest</span><a href="/webwiki-blog/">All guides →</a></div>
+</nav></div><aside class="rail">
+<section><h3>About this journal</h3>
+<p>The Open Toolbox is a journal about free and open-source software: what works, what it really costs, and how to tell a genuinely free tool from a free trial. A companion to WebWiki and its Chinese edition.</p>
+<p>A companion to <a href="https://44441234.xyz/">WebWiki</a>, <a href="https://4444123.xyz/">万站百科</a> and <a href="https://4444222.xyz/">4444222</a>.</p></section>
+<section><h3>Topics</h3>
+<a class="topic-chip" href="/webwiki-blog/">open source</a> <a class="topic-chip" href="/webwiki-blog/">free tools</a> <a class="topic-chip" href="/webwiki-blog/">ai agents</a> <a class="topic-chip" href="/webwiki-blog/">developer tools</a> <a class="topic-chip" href="/webwiki-blog/">self-hosting</a> <a class="topic-chip" href="/webwiki-blog/">ai skills</a> <a class="topic-chip" href="/webwiki-blog/">generative ui</a> <a class="topic-chip" href="/webwiki-blog/">coding agents</a> <a class="topic-chip" href="/webwiki-blog/">self-hosted</a> <a class="topic-chip" href="/webwiki-blog/">remote desktop</a> <a class="topic-chip" href="/webwiki-blog/">computer use</a> <a class="topic-chip" href="/webwiki-blog/">terminal</a> <a class="topic-chip" href="/webwiki-blog/">cloud drive</a> <a class="topic-chip" href="/webwiki-blog/">AI agents</a> <a class="topic-chip" href="/webwiki-blog/">DeepSeek</a> <a class="topic-chip" href="/webwiki-blog/">voice AI</a> <a class="topic-chip" href="/webwiki-blog/">local AI</a> <a class="topic-chip" href="/webwiki-blog/">file manager</a> <a class="topic-chip" href="/webwiki-blog/">video editor</a> <a class="topic-chip" href="/webwiki-blog/">local inference</a> <a class="topic-chip" href="/webwiki-blog/">ollama</a> <a class="topic-chip" href="/webwiki-blog/">cheap vps</a> <a class="topic-chip" href="/webwiki-blog/">agent skills</a> <a class="topic-chip" href="/webwiki-blog/">local-first</a> <a class="topic-chip" href="/webwiki-blog/">github trending</a> <a class="topic-chip" href="/webwiki-blog/">Open Source</a> <a class="topic-chip" href="/webwiki-blog/">Free Tools</a> <a class="topic-chip" href="/webwiki-blog/">Downloads</a> <a class="topic-chip" href="/webwiki-blog/">AI Agents</a> <a class="topic-chip" href="/webwiki-blog/">AI Video</a> <a class="topic-chip" href="/webwiki-blog/">Developer Tools</a> <a class="topic-chip" href="/webwiki-blog/">Self-Hosting</a> <a class="topic-chip" href="/webwiki-blog/">Security</a> <a class="topic-chip" href="/webwiki-blog/">Local AI</a> <a class="topic-chip" href="/webwiki-blog/">AI Coding Agents</a> <a class="topic-chip" href="/webwiki-blog/">Europe</a></section>
+<section><h3>Elsewhere</h3>
+<ul><li><a href="https://44441234.xyz/">WebWiki — English tools</a></li>
+<li><a href="https://4444123.xyz/">万站百科 — 中文工具百科</a></li>
+<li><a href="/webwiki-blog/sitemap.xml">Sitemap</a></li>
+<li><a href="/webwiki-blog/feed.xml">RSS feed</a></li></ul></section>
+</aside></div>
+<footer class="colophon"><p>The Open Toolbox — Free and open-source tools, tested honestly. By San.</p>
+<p><a href="/webwiki-blog/">Home</a><a href="/webwiki-blog/sitemap.xml">Sitemap</a><a href="/webwiki-blog/feed.xml">RSS</a><a href="https://44441234.xyz/">WebWiki</a></p></footer>
+</body>
+</html>
